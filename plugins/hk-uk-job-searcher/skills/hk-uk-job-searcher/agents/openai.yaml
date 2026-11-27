@@ -1,0 +1,4 @@
+interface:
+  display_name: "HK UK Job Searcher"
+  short_description: "按简历筛选香港与英国岗位，用 Excel 管理求职进度"
+  default_prompt: "使用 $hk-uk-job-searcher，根据我的 CV 筛选香港和英国真实岗位与联系人，输出全英文 Excel；测试模式只演练操作。"

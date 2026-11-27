@@ -1,0 +1,100 @@
+<div id="hkuk-next-step">
+  <script type="application/json" data-config>{"mode":"debug","session_key":"replace-per-campaign"}</script>
+  <h3>核对偏好后，你想怎样继续？</h3>
+  <div class="viz-row" role="group" aria-label="下一步">
+    <button type="button" class="btn" data-choice="start" aria-pressed="false"></button>
+    <button type="button" class="btn" data-choice="edit" aria-pressed="false">修改偏好</button>
+    <button type="button" class="btn" data-choice="later" aria-pressed="false">保存设置，稍后继续</button>
+  </div>
+  <label class="form-label">手动填写决定或补充要求
+    <textarea class="form-control" data-note rows="2" maxlength="600" placeholder="例如，先看香港的研究类兼职"></textarea>
+  </label>
+  <div class="viz-row">
+    <button type="button" class="btn btn-primary" data-submit disabled>确认我的决定</button>
+    <span data-status role="status"></span>
+  </div>
+</div>
+<style>
+  #hkuk-next-step { display:grid; gap:var(--font-size-base); }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('hkuk-next-step');
+  const config = JSON.parse(root.querySelector('[data-config]').textContent);
+  const debug = config.mode !== 'setup';
+  const choices = Array.from(root.querySelectorAll('[data-choice]'));
+  const note = root.querySelector('[data-note]');
+  const submit = root.querySelector('[data-submit]');
+  const status = root.querySelector('[data-status]');
+  const form = 'hkuk-review-' + config.mode + '-' + config.session_key;
+  const actions = {
+    start: debug ? '用真实岗位测试英文 Excel' : '开始首轮搜岗并生成 Excel',
+    edit: '修改偏好',
+    later: '保存设置，稍后继续'
+  };
+  const routes = {
+    start: debug ? '请按已核对偏好检索真实公司、开放岗位及可核实联系人，生成全英文 A/B/C 工作簿。注明 Test mode — real vacancies, no external actions。不得编造岗位、人物、邮箱或链接，表内选择仅演练。' : '请按核对过的 CV 和偏好完成这一次搜岗，交付有核验链接、适配理由、待确认项和可核实联系人的 A/B/C 岗位 Excel。',
+    edit: '请按补充说明修改偏好，或在缺少说明时展示可编辑的偏好表单。然后重新给出摘要和下一步选项。',
+    later: '请将刚核对的偏好和待确认项保存到本次活动，方便下次从摘要继续。',
+    manual: '请按手动决定处理。如行动不明确，请先澄清。'
+  };
+  let selected = null;
+  let busy = false;
+  function render() {
+    for (const button of choices) {
+      button.setAttribute('aria-pressed', String(selected === button.dataset.choice));
+      button.disabled = busy;
+    }
+    note.disabled = busy;
+    submit.disabled = busy || (!selected && !note.value.trim());
+  }
+  function remember() {
+    window.openai?.setWidgetState?.({modelContent:{form, choice:selected, note:note.value}, privateContent:null})?.catch(() => {});
+  }
+  function restore(snapshot) {
+    const data = snapshot?.modelContent;
+    if (busy || data?.form !== form) return;
+    selected = Object.hasOwn(actions, data.choice) ? data.choice : null;
+    note.value = typeof data.note === 'string' ? data.note.slice(0,600) : '';
+    render();
+  }
+  for (const button of choices) {
+    const key = button.dataset.choice;
+    button.textContent = actions[key];
+    button.addEventListener('click', () => {
+      selected = selected === key ? null : key;
+      status.textContent = selected ? '已选「' + actions[selected] + '」' : '';
+      render();
+      remember();
+    });
+  }
+  note.addEventListener('input', render);
+  note.addEventListener('change', remember);
+  restore(window.openai?.widgetState);
+  window.addEventListener('openai:set_globals', event => restore(event.detail?.globals?.widgetState));
+  render();
+  submit.addEventListener('click', async () => {
+    if (busy || (!selected && !note.value.trim())) return;
+    if (typeof window.openai?.sendFollowUpMessage !== 'function') {
+      status.textContent = '当前界面无法提交，你的决定仍可编辑。';
+      return;
+    }
+    const scope = debug ? '继续调试香港与英国求职 skill。开始测试时执行真实只读搜岗，Excel 全英文；不发送、不投递、不创建真实自动化或账户草稿。' : '继续当前香港与英国求职设置。';
+    const decision = { 决定:actions[selected] || '手动填写', 补充:note.value.trim() };
+    busy = true;
+    render();
+    try {
+      await window.openai.sendFollowUpMessage({
+        title:'提交下一步决定',
+        prompt:[scope, '针对本聊天中最近核对的偏好，我的决定如下。', JSON.stringify(decision), routes[selected || 'manual']].join('\n')
+      });
+      status.textContent = '';
+    } catch {
+      status.textContent = '本次未完成提交，可再次确认。';
+    } finally {
+      busy = false;
+      render();
+    }
+  });
+})();
+</script>

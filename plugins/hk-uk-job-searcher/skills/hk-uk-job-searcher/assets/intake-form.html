@@ -1,0 +1,231 @@
+<div id="hkuk-intake-form">
+  <script type="application/json" data-config>{"mode":"setup","session_key":"replace-per-campaign","cv_name":"","defaults":{}}</script>
+  <div data-page="basics" class="intake-page">
+    <div class="intake-heading">
+      <h3>基础设置 · 原第 1–3 步合并</h3>
+      <span class="text-small text-muted" data-mode></span>
+    </div>
+    <div class="intake-section" role="group" aria-labelledby="hkuk-frequency-label">
+      <h3 id="hkuk-frequency-label">1. 更新频率</h3>
+      <div class="viz-row">
+        <button class="btn" type="button" data-single="frequency" data-value="weekly" aria-pressed="false">每周更新</button>
+        <button class="btn" type="button" data-single="frequency" data-value="daily" aria-pressed="false">每天更新</button>
+        <button class="btn" type="button" data-single="frequency" data-value="manual" aria-pressed="false">仅手动更新</button>
+      </div>
+      <label class="form-label">或手动输入更新安排<input class="form-control" data-custom="frequency" maxlength="600" placeholder="例如：每两周一次，周一上午 9 点"></label>
+    </div>
+    <div class="intake-section" role="group" aria-labelledby="hkuk-region-label">
+      <h3 id="hkuk-region-label">2. 目标地区</h3>
+      <div class="viz-row">
+        <button class="btn" type="button" data-single="region" data-value="hk" aria-pressed="false">香港</button>
+        <button class="btn" type="button" data-single="region" data-value="uk" aria-pressed="false">英国</button>
+        <button class="btn" type="button" data-single="region" data-value="both" aria-pressed="false">香港和英国</button>
+      </div>
+      <label class="form-label">或手动输入地区偏好<input class="form-control" data-custom="region" maxlength="600" placeholder="例如：香港优先；英国只看伦敦和远程岗位"></label>
+    </div>
+    <div class="intake-section" role="group" aria-labelledby="hkuk-cv-label">
+      <h3 id="hkuk-cv-label">3. CV 与岗位方向</h3>
+      <span class="text-small text-muted" data-cv-label></span>
+      <div class="viz-row">
+        <button class="btn" type="button" data-single="cv_source" data-value="existing" aria-pressed="false">沿用已上传的 CV</button>
+        <button class="btn" type="button" data-single="cv_source" data-value="replace" aria-pressed="false">通过聊天附件提供新 CV</button>
+      </div>
+      <label class="form-label">或手动输入 CV 路径／版本说明<input class="form-control" data-custom="cv_source" maxlength="600" placeholder="例如：使用我提供的最新版英文 CV，或粘贴本地文件路径"></label>
+      <div class="viz-row" role="group" aria-label="确定岗位方向的方式">
+        <button class="btn" type="button" data-single="role_mode" data-value="recommend" aria-pressed="false">根据 CV 推荐</button>
+        <button class="btn" type="button" data-single="role_mode" data-value="choose" aria-pressed="false">我先选岗位或行业</button>
+        <button class="btn" type="button" data-single="role_mode" data-value="combine" aria-pressed="false">意向与 CV 相结合</button>
+      </div>
+      <label class="form-label">或手动输入岗位方向要求<textarea class="form-control" data-custom="role_mode" rows="2" maxlength="600" placeholder="例如：优先研究助理，也考虑企业研究，不考虑纯会计岗"></textarea></label>
+    </div>
+  </div>
+  <div data-page="interests" class="intake-page" hidden>
+    <div class="intake-heading">
+      <h3>岗位方向、行业与工作类型</h3>
+      <span class="text-small text-muted" data-summary></span>
+    </div>
+    <div class="intake-section" role="group" aria-labelledby="hkuk-work-types-label">
+      <h3 id="hkuk-work-types-label">工作类型 · 可多选</h3>
+      <div class="viz-row">
+        <label class="form-check"><input class="form-check-input" type="checkbox" data-multi="work_types" value="full_time"><span class="form-check-label">全职</span></label>
+        <label class="form-check"><input class="form-check-input" type="checkbox" data-multi="work_types" value="part_time"><span class="form-check-label">兼职</span></label>
+        <label class="form-check"><input class="form-check-input" type="checkbox" data-multi="work_types" value="internship"><span class="form-check-label">实习</span></label>
+      </div>
+      <label class="form-check"><input class="form-check-input" type="checkbox" data-multi="work_types" value="volunteer"><span class="form-check-label">无薪志愿工作</span></label>
+      <label class="form-label">手动填写或补充工作类型<input class="form-control" data-custom="work_types" maxlength="600" placeholder="例如，学期内优先兼职，暑期可全职实习"></label>
+    </div>
+    <div class="intake-section" role="group" aria-labelledby="hkuk-roles-label">
+      <h3 id="hkuk-roles-label">岗位方向</h3>
+      <div class="viz-grid">
+        <label class="form-check"><input class="form-check-input" type="checkbox" data-multi="roles" value="research"><span class="form-check-label">研究 / 科研项目</span></label>
+        <label class="form-check"><input class="form-check-input" type="checkbox" data-multi="roles" value="teaching"><span class="form-check-label">教学 / 培训</span></label>
+        <label class="form-check"><input class="form-check-input" type="checkbox" data-multi="roles" value="finance"><span class="form-check-label">财务 / 资金管理</span></label>
+        <label class="form-check"><input class="form-check-input" type="checkbox" data-multi="roles" value="university_services"><span class="form-check-label">高校行政 / 学生支持</span></label>
+        <label class="form-check"><input class="form-check-input" type="checkbox" data-multi="roles" value="people"><span class="form-check-label">人力资源 / EDI / 员工体验</span></label>
+        <label class="form-check"><input class="form-check-input" type="checkbox" data-multi="roles" value="consulting"><span class="form-check-label">管理咨询 / 组织发展</span></label>
+        <label class="form-check"><input class="form-check-input" type="checkbox" data-multi="roles" value="sustainability"><span class="form-check-label">ESG / 可持续发展</span></label>
+        <label class="form-check"><input class="form-check-input" type="checkbox" data-multi="roles" value="any"><span class="form-check-label">暂不限定岗位</span></label>
+      </div>
+      <label class="form-label">手动补充岗位方向 · 可单独填写<textarea class="form-control" data-custom="roles" rows="2" maxlength="600" placeholder="例如：Research Assistant、Research Officer；优先组织行为方向"></textarea></label>
+    </div>
+    <div class="intake-section" role="group" aria-labelledby="hkuk-industries-label">
+      <h3 id="hkuk-industries-label">行业偏好</h3>
+      <div class="viz-grid">
+        <label class="form-check"><input class="form-check-input" type="checkbox" data-multi="industries" value="higher_education"><span class="form-check-label">高校 / 科研机构</span></label>
+        <label class="form-check"><input class="form-check-input" type="checkbox" data-multi="industries" value="professional_services"><span class="form-check-label">咨询 / 专业服务</span></label>
+        <label class="form-check"><input class="form-check-input" type="checkbox" data-multi="industries" value="luxury_retail"><span class="form-check-label">奢侈品 / 零售 / 电商</span></label>
+        <label class="form-check"><input class="form-check-input" type="checkbox" data-multi="industries" value="financial_services"><span class="form-check-label">银行 / 金融服务</span></label>
+        <label class="form-check"><input class="form-check-input" type="checkbox" data-multi="industries" value="public_nonprofit"><span class="form-check-label">公共部门 / 非营利机构</span></label>
+        <label class="form-check"><input class="form-check-input" type="checkbox" data-multi="industries" value="technology"><span class="form-check-label">科技 / 互联网</span></label>
+        <label class="form-check"><input class="form-check-input" type="checkbox" data-multi="industries" value="any"><span class="form-check-label">暂不限定行业</span></label>
+      </div>
+      <label class="form-label">手动补充行业偏好 · 可单独填写<textarea class="form-control" data-custom="industries" rows="2" maxlength="600" placeholder="例如：高校、公益基金会，也接受企业内部研究团队"></textarea></label>
+    </div>
+  </div>
+  <div class="viz-row">
+    <button class="btn" type="button" data-back hidden>返回基础设置</button>
+    <button class="btn btn-primary" type="button" data-next disabled>继续</button>
+    <span data-status aria-live="polite"></span>
+  </div>
+</div>
+<style>
+  #hkuk-intake-form, #hkuk-intake-form .intake-page { display: grid; gap: calc(var(--font-size-base) * 1.25); }
+  #hkuk-intake-form [hidden] { display: none; }
+  #hkuk-intake-form .intake-heading { display: grid; gap: calc(var(--font-size-base) * .25); }
+  #hkuk-intake-form .intake-section { display: grid; gap: calc(var(--font-size-base) * .5); }
+</style>
+<script>
+(() => {
+  const root = document.getElementById('hkuk-intake-form');
+  const config = JSON.parse(root.querySelector('[data-config]').textContent);
+  const singleButtons = Array.from(root.querySelectorAll('[data-single]'));
+  const multiInputs = Array.from(root.querySelectorAll('[data-multi]'));
+  const textInputs = Array.from(root.querySelectorAll('[data-custom]'));
+  const next = root.querySelector('[data-next]');
+  const back = root.querySelector('[data-back]');
+  const status = root.querySelector('[data-status]');
+  const keys = ['frequency', 'region', 'cv_source', 'role_mode'];
+  const multiKeys = ['roles', 'industries', 'work_types'];
+  const labels = {
+    frequency: { weekly: '每周更新', daily: '每天更新', manual: '仅手动更新' },
+    region: { hk: '香港', uk: '英国', both: '香港和英国' },
+    cv_source: { existing: '沿用已上传的 CV', replace: '通过聊天附件提供新 CV' },
+    role_mode: { recommend: '根据 CV 推荐', choose: '我先选岗位或行业', combine: '意向与 CV 相结合' },
+    roles: {}, industries: {}, work_types: {}
+  };
+  multiInputs.forEach(input => { labels[input.dataset.multi][input.value] = input.parentElement.textContent.trim(); });
+  let state = { frequency: null, region: null, cv_source: null, role_mode: null, roles: [], industries: [], work_types: [], custom: {} };
+  let page = 'basics';
+  let busy = false;
+  const mode = config.mode === 'debug' ? 'debug' : 'setup';
+  const clean = value => typeof value === 'string' ? value.slice(0, 600) : '';
+  function hasText(key) { return Boolean((state.custom[key] || '').trim()); }
+  function answered(key) { return hasText(key) || Boolean(state[key]); }
+  function baseValid() { return keys.every(answered); }
+  function interestsValid() { return multiKeys.some(key => state[key].length > 0 || hasText(key)); }
+  function selfChoose() {
+    return !hasText('role_mode') && !hasText('cv_source') && state.cv_source === 'existing' && ['choose', 'combine'].includes(state.role_mode);
+  }
+  function describe(key) {
+    if (hasText(key)) return state.custom[key].trim();
+    return labels[key][state[key]] || '尚未指定';
+  }
+  function describeMulti(key) {
+    const parts = state[key].map(value => labels[key][value]);
+    if (hasText(key)) parts.push('手动补充：' + state.custom[key].trim());
+    return parts.join('；') || '尚未指定';
+  }
+  function applyValues(data) {
+    for (const key of [...keys, ...multiKeys]) state.custom[key] = clean(data.custom?.[key]);
+    for (const key of keys) state[key] = !hasText(key) && Object.hasOwn(labels[key], data[key]) ? data[key] : null;
+    if (!config.cv_name && state.cv_source === 'existing') state.cv_source = null;
+    for (const key of multiKeys) {
+      const values = Array.isArray(data[key]) ? [...new Set(data[key].filter(value => Object.hasOwn(labels[key], value)))] : [];
+      state[key] = hasText(key) ? values.filter(value => value !== 'any') : values.includes('any') ? ['any'] : values;
+    }
+  }
+  function render() {
+    root.querySelector('[data-page="basics"]').hidden = page !== 'basics';
+    root.querySelector('[data-page="interests"]').hidden = page !== 'interests';
+    root.querySelector('[data-mode]').textContent = mode === 'debug' ? '调试 · 每项都可点选或手动填写' : '每项都可点选或手动填写';
+    root.querySelector('[data-cv-label]').textContent = config.cv_name ? '已上传：' + config.cv_name : 'CV 文件通过聊天附件提供，也可填写本地路径';
+    root.querySelector('[data-summary]').textContent = describe('region') + ' · ' + describe('frequency');
+    singleButtons.forEach(button => {
+      button.hidden = button.dataset.single === 'cv_source' && button.dataset.value === 'existing' && !config.cv_name;
+      button.setAttribute('aria-pressed', String(!hasText(button.dataset.single) && state[button.dataset.single] === button.dataset.value));
+      button.disabled = busy;
+    });
+    multiInputs.forEach(input => { input.checked = state[input.dataset.multi].includes(input.value); input.disabled = busy; });
+    textInputs.forEach(input => { if (input.value !== state.custom[input.dataset.custom]) input.value = state.custom[input.dataset.custom] || ''; input.disabled = busy; });
+    back.hidden = page === 'basics';
+    back.disabled = busy;
+    next.disabled = busy || !baseValid() || (page === 'interests' && !interestsValid());
+    next.textContent = page === 'basics' && selfChoose() ? '选择岗位、行业与工作类型' : '确认设置并继续';
+    status.textContent = page === 'basics' ? baseValid() ? '基础设置已填，可继续' : '每项可点选，也可直接填写' : interestsValid() ? '已填写，可确认继续' : '可在任一项中点选或填写';
+  }
+  function snapshot() {
+    return { form: 'hkuk-intake-v2', session_key: config.session_key, mode, cv_name: config.cv_name || '', ...state, custom: { ...state.custom } };
+  }
+  function save() {
+    if (typeof window.openai?.setWidgetState === 'function') Promise.resolve(window.openai.setWidgetState({ modelContent: snapshot(), privateContent: { page } })).catch(() => {});
+  }
+  function restore(saved) {
+    const data = saved?.modelContent;
+    if (busy || data?.form !== 'hkuk-intake-v2' || data.session_key !== config.session_key || data.mode !== mode) return;
+    applyValues(data);
+    page = saved.privateContent?.page === 'interests' && baseValid() && selfChoose() ? 'interests' : 'basics';
+    render();
+  }
+  singleButtons.forEach(button => button.addEventListener('click', () => {
+    const key = button.dataset.single;
+    state[key] = button.dataset.value;
+    state.custom[key] = '';
+    render(); save();
+  }));
+  textInputs.forEach(input => input.addEventListener('input', () => {
+    const key = input.dataset.custom;
+    state.custom[key] = clean(input.value);
+    if (hasText(key)) {
+      if (keys.includes(key)) state[key] = null;
+      else state[key] = state[key].filter(value => value !== 'any');
+    }
+    render(); save();
+  }));
+  multiInputs.forEach(input => input.addEventListener('change', () => {
+    const key = input.dataset.multi;
+    const values = new Set(state[key]);
+    if (input.checked) {
+      if (input.value === 'any') { values.clear(); state.custom[key] = ''; }
+      else values.delete('any');
+      values.add(input.value);
+    } else values.delete(input.value);
+    state[key] = [...values];
+    render(); save();
+  }));
+  back.addEventListener('click', () => { page = 'basics'; render(); save(); });
+  next.addEventListener('click', async () => {
+    if (busy || !baseValid() || (page === 'interests' && !interestsValid())) return;
+    if (page === 'basics' && selfChoose()) { page = 'interests'; render(); save(); return; }
+    if (typeof window.openai?.sendFollowUpMessage !== 'function') { status.textContent = '当前界面的聊天提交功能不可用，已保留填写内容。'; return; }
+    const facts = { 更新频率: describe('frequency'), 目标地区: describe('region'), CV选择: describe('cv_source'), 已提供的CV文件: config.cv_name || '尚未提供', 岗位方向方式: describe('role_mode') };
+    if (page === 'interests') {
+      facts.意向岗位 = describeMulti('roles');
+      facts.意向行业 = describeMulti('industries');
+      facts.工作类型 = describeMulti('work_types');
+    }
+    const scope = mode === 'debug' ? '继续调试 hk-uk-job-searcher。以下仅为调试输入。此提交不自动启动搜岗；确认开始后只读检索真实岗位和联系人，Excel 全英文，不发送、不投递、不创建真实自动化或账户草稿。' : '继续设置 hk-uk-job-searcher 的求职偏好。以下是我的设置输入。';
+    const workflow = page === 'interests' ? '复用已填的工作类型和补充条件。下一步合并询问工时、薪资与入职条件中缺少的信息。' : '先核实所选 CV 是否可读；如选择提供新 CV，等待聊天附件。然后按所选方式继续岗位方向环节，同页提供全职、兼职、实习多选与工作类型输入框。';
+    const prompt = scope + '\n设置数据：\n' + JSON.stringify(facts, null, 2) + '\n' + workflow + '后续每一步都同时提供可点击选项和可见的手动输入框。保留原始手动内容；空白表示待确认，不代表不限。单选手动内容已取代原预设；多选手动内容是补充，若存在矛盾先澄清。';
+    busy = true; render(); status.textContent = '请确认提交这些设置';
+    try {
+      await window.openai.sendFollowUpMessage({ title: mode === 'debug' ? '确认求职设置的调试输入' : '确认求职偏好', prompt });
+      busy = false; render();
+    } catch (error) { busy = false; render(); status.textContent = '本次未完成提交，可再次点击确认。'; }
+  });
+  applyValues(config.defaults || {});
+  if (baseValid() && selfChoose() && interestsValid()) page = 'interests';
+  restore(window.openai?.widgetState);
+  window.addEventListener('openai:set_globals', event => { if (event.detail?.globals?.widgetState) restore(event.detail.globals.widgetState); });
+  render();
+})();
+</script>
