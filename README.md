@@ -4,6 +4,16 @@
 
 在 Codex 里按自己的 CV、目标地区和工作条件筛选香港与英国岗位，用 Excel 查看 A/B/C 推荐、岗位链接、联系人和申请进度。第一次试用也检索真实公司、岗位及联系人，输出全英文 Excel；测试不实际发送或投递。
 
+## 展示示例 / Sample
+
+下面是用**虚构 HR 候选人 + 真实公司与岗位**生成的示例。岗位快照日期为 2026-11-24，来源页面复查日期为 2026-11-27；它是演示文件，不是实时招聘清单。
+
+[下载示例 Excel](examples/hr-job-search/HR-Job-Search-Sample.xlsx?raw=true) · [查看完整示例与来源说明](examples/hr-job-search/README.md)
+
+![HR 求职示例：真实岗位、推荐档位与模拟求职决定](examples/hr-job-search/jobs-preview.png)
+
+预览为精选列的紧凑展示。Excel 包含完整岗位详情、编号待确认事项、真实来源链接，以及 Apply（待确认）、Defer、Decline 的示例选择。所有申请与联系均未执行。
+
 ## 安装为 Codex 插件
 
 需要已安装支持 `codex plugin` 的 Codex CLI。在终端运行：
@@ -64,4 +74,4 @@ python3 -m unittest discover -s plugins/hk-uk-job-searcher/skills/hk-uk-job-sear
 node plugins/hk-uk-job-searcher/skills/hk-uk-job-searcher/scripts/test_intake.mjs
 ```
 
-仓库只包含源码、说明和空白模板，不包含个人简历、真实申请记录或登录凭据。
+仓库包含源码、说明、空白模板和使用虚构候选人的公开示例，不包含个人简历、真实申请记录或登录凭据。
